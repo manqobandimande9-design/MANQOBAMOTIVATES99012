@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANQOBA MOTIVATES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+/* ── VARIABLES ── */
+:root {
+  --gold: #D4A017;
+  --gold-light: #F5C842;
+  --gold-dim: rgba(212,160,23,0.12);
+  --gold-glow: rgba(212,160,23,0.25);
+  --dark: #060606;
+  --dark2: #0A0A0A;
+  --dark3: #111111;
+  --dark4: #181818;
+  --white: #F2EEE8;
+  --grey: #6A6A6A;
+  --grey-light: #AAAAAA;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-cursive: 'Great Vibes', cursive;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--dark); color:var(--white); font-family:var(--font-body); line-height:1.6; overflow-x:hidden; cursor:none; }
+a { text-decoration:none; color:inherit; cursor:none; }
+img { max-width:100%; display:block; }
+strong { color:var(--gold); font-weight:700; }
+
+/* ── NOISE OVERLAY ── */
+.noise { position:fixed; inset:0; pointer-events:none; z-index:9000; opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px; }
+
+/* ── CUSTOM CURSOR ── */
+.cursor { position:fixed; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:10000; transform:translate(-50%,-50%); transition:width .15s,height .15s; }
+.cursor.big { width:5px; height:5px; background:var(--gold-light); }
+.cursor-trail { position:fixed; width:36px; height:36px; border:1px solid rgba(212,160,23,0.6); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s,border-color .3s; }
+.cursor-trail.big { width:52px; height:52px; border-color:var(--gold); }
+
+/* ── PAGE LOADER ── */
+#loader { position:fixed; inset:0; z-index:99999; background:var(--dark); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; transition:opacity .6s ease, visibility .6s ease; }
+#loader.hidden { opacity:0; visibility:hidden; }
+.loader-text { font-family:var(--font-display); font-size:3rem; letter-spacing:8px; color:var(--white); }
+.loader-text span { color:var(--gold); }
+.loader-bar-wrap { width:200px; height:2px; background:rgba(212,160,23,0.15); overflow:hidden; }
+.loader-bar { height:100%; background:var(--gold); width:0%; animation:loadBar 1.8s ease forwards; }
+@keyframes loadBar { to { width:100%; } }
+
+/* ── SCROLL PROGRESS ── */
+#scroll-progress { position:fixed; top:0; left:0; height:2px; background:linear-gradient(to right, var(--gold), var(--gold-light)); z-index:9998; transition:width .1s linear; }
+
+/* ── AOS ── */
+[data-aos] { opacity:0; transform:translateY(28px); transition:opacity .75s var(--ease), transform .75s var(--ease); }
+[data-aos="fade-left"] { transform:translateX(28px); }
+[data-aos="fade-right"] { transform:translateX(-28px); }
+[data-aos="zoom-in"] { transform:scale(0.94); }
+[data-aos].aos-in { opacity:1; transform:none; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:var(--dark); padding:14px 36px;
+  font-family:var(--font-body); font-weight:700; font-size:.82rem;
+  letter-spacing:2.5px; text-transform:uppercase; border:none; cursor:none;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s;
+  position:relative; overflow:hidden;
+}
+.btn-primary::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.1); opacity:0; transition:opacity .3s; }
+.btn-primary:hover { background:var(--gold-light); transform:translateY(-3px); box-shadow:0 20px 40px rgba(212,160,23,0.3); }
+.btn-primary:hover::after { opacity:1; }
+.btn-primary.btn-full { width:100%; justify-content:center; }
+
+.btn-outline {
+  display:inline-flex; align-items:center; gap:10px;
+  background:transparent; color:var(--white); padding:14px 36px;
+  font-family:var(--font-body); font-weight:600; font-size:.82rem;
+  letter-spacing:2.5px; text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.18); cursor:none;
+  transition:border-color .3s,color .3s,transform .3s,background .3s;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-3px); background:var(--gold-dim); }
+
+/* ── TYPOGRAPHY ── */
+.section-label { font-size:.65rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+.section-label::before { content:''; width:28px; height:1px; background:var(--gold); }
+.section-title { font-family:var(--font-display); font-size:clamp(2.6rem,5vw,4.2rem); line-height:.95; letter-spacing:1px; margin-bottom:22px; }
+.gold-text { color:var(--gold); }
+.outline-text { -webkit-text-stroke:1.5px var(--gold); color:transparent; }
+.body-text { color:var(--grey-light); font-weight:300; font-size:.98rem; line-height:1.9; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:24px 64px; z-index:500;
+  transition:background .4s,padding .4s,backdrop-filter .4s;
+}
+nav.scrolled { background:rgba(6,6,6,0.94); backdrop-filter:blur(16px); padding:14px 64px; border-bottom:1px solid rgba(212,160,23,0.08); }
+.nav-left { display:flex; align-items:center; gap:16px; }
+.nav-logo { font-family:var(--font-display); font-size:1.4rem; letter-spacing:5px; }
+.nav-logo span { color:var(--gold); }
+.nav-badge { display:flex; align-items:center; gap:7px; background:var(--gold-dim); border:1px solid rgba(212,160,23,0.3); color:var(--gold); font-size:.6rem; letter-spacing:2px; text-transform:uppercase; padding:5px 12px; border-radius:2px; }
+.nav-badge-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pulse 2s infinite; }
+.nav-links { display:flex; list-style:none; gap:40px; align-items:center; }
+.nav-link { font-size:.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--grey); transition:color .3s; position:relative; }
+.nav-link::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+.nav-link:hover { color:var(--gold); }
+.nav-link:hover::after { transform:scaleX(1); }
+.nav-cta { color:var(--dark) !important; background:var(--gold); padding:9px 22px; font-weight:700; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); transition:background .3s !important; }
+.nav-cta:hover { background:var(--gold-light) !important; }
+.nav-cta::after { display:none !important; }
+.hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:none; padding:4px; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--white); transition:transform .3s,opacity .3s; }
+.hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+/* ── HERO ── */
+.hero { min-height:100vh; display:flex; align-items:center; padding:140px 64px 80px; position:relative; overflow:hidden; }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(212,160,23,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(212,160,23,0.025) 1px,transparent 1px); background-size:72px 72px; }
+.hero-glow-1 { position:absolute; top:10%; right:0%; width:700px; height:700px; background:radial-gradient(circle,rgba(212,160,23,0.06) 0%,transparent 65%); pointer-events:none; }
+.hero-glow-2 { position:absolute; bottom:-10%; left:-5%; width:500px; height:500px; background:radial-gradient(circle,rgba(212,160,23,0.04) 0%,transparent 65%); pointer-events:none; }
+.hero-content { position:relative; z-index:2; max-width:700px; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:10px; background:rgba(212,160,23,0.07); border:1px solid rgba(212,160,23,0.2); color:var(--gold); font-size:.68rem; letter-spacing:4px; text-transform:uppercase; padding:8px 20px; border-radius:2px; margin-bottom:36px; }
+.hero-eyebrow-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pulse 2s infinite; }
+.hero-title { font-family:var(--font-display); font-size:clamp(5rem,11vw,10rem); line-height:.84; letter-spacing:2px; }
+.hero-title .cursive-accent { font-family:var(--font-cursive); font-size:clamp(3rem,6vw,6rem); color:var(--gold); -webkit-text-stroke:0; letter-spacing:0; line-height:1.1; display:block; margin-top:-4px; }
+.hero-sub { margin-top:30px; font-size:1.05rem; font-weight:300; color:var(--grey-light); line-height:1.85; max-width:520px; }
+.hero-actions { margin-top:50px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+.hero-scroll { position:absolute; bottom:38px; left:64px; display:flex; align-items:center; gap:14px; font-size:.65rem; letter-spacing:4px; text-transform:uppercase; color:var(--grey); z-index:2; }
+.hero-scroll-line { width:44px; height:1px; background:linear-gradient(to right,var(--gold),transparent); animation:scrollPulse 2s infinite; }
+
+/* Stats strip */
+.hero-stats-strip { position:absolute; right:64px; bottom:80px; z-index:2; display:flex; flex-direction:column; gap:28px; align-items:flex-end; }
+.stat { text-align:right; }
+.stat-num { font-family:var(--font-display); font-size:3.2rem; color:var(--gold); line-height:1; }
+.stat-plus { font-family:var(--font-display); font-size:2.2rem; color:var(--gold); }
+.stat-label { display:block; font-size:.62rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--grey); margin-top:2px; }
+.stat-line { width:50px; height:1px; background:rgba(212,160,23,0.2); align-self:flex-end; }
+
+/* ── MARQUEE ── */
+.marquee-strip { background:var(--gold); padding:16px 0; overflow:hidden; white-space:nowrap; }
+.marquee-track { display:inline-block; animation:marquee 22s linear infinite; }
+.marquee-track span { font-family:var(--font-display); font-size:.9rem; letter-spacing:5px; color:var(--dark); }
+
+/* ── ABOUT ── */
+.about { padding:130px 64px; display:grid; grid-template-columns:1fr 1fr; gap:60px 90px; align-items:center; background:var(--dark2); position:relative; }
+.about-bg-text { position:absolute; font-family:var(--font-display); font-size:clamp(6rem,12vw,11rem); color:rgba(255,255,255,0.018); letter-spacing:14px; pointer-events:none; top:20px; left:40px; }
+.about-visual { position:relative; display:flex; justify-content:center; }
+.about-frame {
+  width:320px; height:400px;
+  background:var(--dark3); border:1px solid rgba(212,160,23,0.18);
+  position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
+}
+.frame-corner { position:absolute; width:22px; height:22px; border-color:var(--gold); border-style:solid; z-index:2; }
+.tl { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+.tr { top:-1px; right:-1px; border-width:2px 2px 0 0; }
+.bl { bottom:-1px; left:-1px; border-width:0 0 2px 2px; }
+.br { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+.about-cursive { font-family:var(--font-cursive); font-size:8rem; color:transparent; -webkit-text-stroke:1px rgba(212,160,23,0.7); user-select:none; line-height:1; text-align:center; }
+.about-frame-glow { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%,rgba(212,160,23,0.05) 0%,transparent 70%); }
+.about-side-text { position:absolute; right:-42px; top:50%; transform:translateY(-50%) rotate(90deg); font-size:.58rem; letter-spacing:5px; text-transform:uppercase; color:rgba(212,160,23,0.4); white-space:nowrap; }
+.about-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:32px; }
+.tag-pill { background:var(--dark4); border:1px solid rgba(212,160,23,0.18); color:var(--grey-light); font-size:.75rem; padding:7px 16px; letter-spacing:1px; transition:border-color .3s,color .3s,background .3s; }
+.tag-pill:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+
+/* ── SERVICES ── */
+.services { padding:130px 64px; background:var(--dark); }
+.services-header { margin-bottom:72px; max-width:580px; }
+.services-sub { color:var(--grey); font-size:.95rem; font-weight:300; margin-top:8px; }
+.services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; }
+.service-card { background:var(--dark3); padding:52px 44px; position:relative; overflow:hidden; border:1px solid transparent; transition:border-color .35s,transform .35s; }
+.service-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right,var(--gold),transparent); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+.service-card::after { content:''; position:absolute; top:0; right:0; width:0; height:0; border-left:40px solid transparent; border-top:40px solid rgba(212,160,23,0.06); transition:border-color .35s; }
+.service-card:hover::before { transform:scaleX(1); }
+.service-card:hover::after { border-top-color:rgba(212,160,23,0.12); }
+.service-card:hover { border-color:rgba(212,160,23,0.14); transform:translateY(-5px); }
+.service-number { font-family:var(--font-display); font-size:4rem; color:rgba(212,160,23,0.08); line-height:1; margin-bottom:16px; }
+.service-icon { font-size:2rem; margin-bottom:18px; }
+.service-title { font-family:var(--font-display); font-size:1.7rem; letter-spacing:1px; margin-bottom:14px; }
+.service-desc { color:var(--grey); font-size:.88rem; line-height:1.85; font-weight:300; }
+.service-arrow { margin-top:26px; color:var(--gold); font-size:1.2rem; opacity:0; transform:translateX(-8px); transition:opacity .3s,transform .3s; }
+.service-card:hover .service-arrow { opacity:1; transform:translateX(0); }
+
+/* ── NUMBERS SECTION ── */
+.numbers { padding:90px 64px; background:var(--gold); display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+.num-card { background:var(--gold); padding:44px 36px; text-align:center; position:relative; }
+.num-card::after { content:''; position:absolute; right:0; top:20%; bottom:20%; width:1px; background:rgba(0,0,0,0.12); }
+.num-card:last-child::after { display:none; }
+.num-value { font-family:var(--font-display); font-size:4.5rem; color:var(--dark); line-height:1; }
+.num-plus { font-family:var(--font-display); font-size:3rem; color:var(--dark); }
+.num-label { font-size:.68rem; letter-spacing:4px; text-transform:uppercase; color:rgba(0,0,0,0.6); margin-top:6px; display:block; font-weight:600; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { padding:130px 64px; background:var(--dark2); }
+.testimonials-header { text-align:center; margin-bottom:76px; }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.t-card { background:var(--dark3); border:1px solid rgba(212,160,23,0.08); padding:44px 36px; position:relative; transition:border-color .3s,transform .3s; }
+.t-card:hover { border-color:rgba(212,160,23,0.28); transform:translateY(-4px); }
+.t-quote-mark { font-family:var(--font-display); font-size:5rem; color:rgba(212,160,23,0.1); line-height:.6; margin-bottom:18px; }
+.t-stars { color:var(--gold); font-size:.8rem; letter-spacing:3px; margin-bottom:16px; }
+.t-text { color:var(--grey-light); font-size:.93rem; line-height:1.9; font-weight:300; font-style:italic; margin-bottom:28px; }
+.t-author { display:flex; align-items:center; gap:14px; }
+.t-avatar { width:42px; height:42px; background:var(--gold-dim); border:1px solid rgba(212,160,23,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; color:var(--gold); flex-shrink:0; }
+.t-author-name { display:block; font-size:.88rem; color:var(--white); font-weight:600; }
+.t-author-role { font-size:.7rem; color:var(--grey); letter-spacing:1px; }
+
+/* ── CONTACT ── */
+.contact { padding:130px 64px; background:var(--dark); }
+.contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.contact-details { margin-top:40px; display:flex; flex-direction:column; gap:16px; }
+.contact-item { display:flex; align-items:center; gap:18px; padding:20px 24px; background:var(--dark3); border:1px solid rgba(212,160,23,0.08); transition:border-color .3s,transform .3s; cursor:none; }
+.contact-item:hover { border-color:rgba(212,160,23,0.35); transform:translateX(5px); }
+.contact-icon { font-size:1.2rem; width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:var(--gold-dim); border-radius:2px; flex-shrink:0; }
+.contact-label { display:block; font-size:.64rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--grey); margin-bottom:4px; }
+.contact-value { display:block; font-size:.9rem; color:var(--white); font-weight:500; }
+.contact-form { display:flex; flex-direction:column; gap:18px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.form-group { display:flex; flex-direction:column; gap:7px; }
+.form-group label { font-size:.66rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--grey); }
+.form-group input, .form-group select, .form-group textarea {
+  background:var(--dark3); border:1px solid rgba(255,255,255,0.07);
+  color:var(--white); font-family:var(--font-body); font-size:.93rem;
+  padding:14px 18px; outline:none; transition:border-color .3s,background .3s;
+  cursor:none; resize:none; -webkit-appearance:none; border-radius:0;
+}
+.form-group select option { background:var(--dark3); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); background:var(--dark4); }
+.form-group input::placeholder, .form-group textarea::placeholder { color:var(--grey); }
+.form-success { display:none; color:var(--gold); font-size:.85rem; padding:12px 0; text-align:center; border:1px solid rgba(212,160,23,0.2); background:var(--gold-dim); }
+.form-success.show { display:block; }
+
+/* ── FOOTER ── */
+.footer { background:var(--dark2); border-top:1px solid rgba(212,160,23,0.08); padding:60px 64px 32px; }
+.footer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:20px; }
+.footer-logo { font-family:var(--font-display); font-size:1.7rem; letter-spacing:5px; }
+.footer-logo span { color:var(--gold); }
+.footer-tagline { font-family:var(--font-cursive); font-size:1.6rem; color:rgba(212,160,23,0.5); }
+.footer-social { display:flex; gap:16px; }
+.social-btn { width:40px; height:40px; border:1px solid rgba(212,160,23,0.2); display:flex; align-items:center; justify-content:center; color:var(--grey); font-size:.8rem; transition:border-color .3s,color .3s,background .3s; cursor:none; }
+.social-btn:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.04); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.72rem; color:var(--grey); letter-spacing:1px; }
+
+/* ── BACK TO TOP ── */
+#back-top { position:fixed; bottom:36px; right:36px; width:44px; height:44px; background:var(--gold); color:var(--dark); border:none; cursor:none; font-size:1.1rem; display:flex; align-items:center; justify-content:center; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); opacity:0; transform:translateY(16px); transition:opacity .3s,transform .3s; z-index:400; }
+#back-top.show { opacity:1; transform:translateY(0); }
+#back-top:hover { background:var(--gold-light); }
+
+/* ── ANIMATIONS ── */
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+@keyframes scrollPulse { 0%,100%{opacity:1;transform:scaleX(1)} 50%{opacity:.4;transform:scaleX(.6)} }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* ── MOBILE NAV ── */
+@media (max-width:768px) {
+  body { cursor:auto; }
+  .cursor,.cursor-trail { display:none; }
+  nav { padding:18px 24px; }
+  nav.scrolled { padding:12px 24px; }
+  .hamburger { display:flex; }
+  .nav-links { position:fixed; top:0; right:0; width:min(300px,80vw); height:100vh; background:rgba(6,6,6,0.97); backdrop-filter:blur(20px); flex-direction:column; justify-content:center; align-items:flex-start; padding:60px 36px; gap:28px; transform:translateX(100%); transition:transform .4s var(--ease); border-left:1px solid rgba(212,160,23,0.08); }
+  .nav-links.open { transform:translateX(0); }
+  .hero { padding:100px 24px 140px; }
+  .hero-stats-strip { display:none; }
+  .hero-scroll { left:24px; }
+  .about { grid-template-columns:1fr; padding:80px 24px; gap:48px; }
+  .about-bg-text { display:none; }
+  .about-frame { width:260px; height:320px; margin:0 auto; }
+  .services { padding:80px 24px; }
+  .services-grid { grid-template-columns:1fr; }
+  .numbers { grid-template-columns:repeat(2,1fr); padding:60px 24px; }
+  .testimonials { padding:80px 24px; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .contact { padding:80px 24px; }
+  .contact-inner { grid-template-columns:1fr; gap:48px; }
+  .form-row { grid-template-columns:1fr; }
+  .footer { padding:40px 24px 20px; }
+  .footer-top { flex-direction:column; align-items:flex-start; }
+  .footer-bottom { flex-direction:column; }
+  #back-top { display:none; }
+}
+@media (max-width:1024px) {
+  nav { padding:20px 36px; }
+  nav.scrolled { padding:12px 36px; }
+  .hero { padding:120px 36px 100px; }
+  .hero-stats-strip { right:36px; }
+  .hero-scroll { left:36px; }
+  .about,.services,.testimonials,.contact { padding:100px 36px; }
+  .footer { padding:50px 36px 28px; }
+  .numbers { padding:80px 36px; }
+}
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">MANQOBA <span>MOTIVATES</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NOISE -->
+<div class="noise"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-left">
+    <div class="nav-logo">MANQOBA <span>MOTIVATES</span></div>
+    <div class="nav-badge"><span class="nav-badge-dot"></span> Available for Bookings</div>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="nav-link">Home</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#testimonials" class="nav-link">Words</a></li>
+    <li><a href="#contact" class="nav-link nav-cta">Book Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-aos data-aos-delay="0">
+      <span class="hero-eyebrow-dot"></span> Youth Motivational Speaker · South Africa
+    </div>
+    <h1 class="hero-title" data-aos data-aos-delay="100">
+      YOUR FUTURE<br />
+      <span class="outline-text">STARTS</span>
+      <em class="cursive-accent">Now</em>
+    </h1>
+    <p class="hero-sub" data-aos data-aos-delay="200">
+      I'm <strong>Manqoba Ndimande</strong> — a 17-year-old entrepreneur and speaker igniting the fire inside every young person ready to claim their success.
+    </p>
+    <div class="hero-actions" data-aos data-aos-delay="300">
+      <a href="#contact" class="btn-primary">Book a Talk →</a>
+      <a href="#about" class="btn-outline">My Story</a>
+    </div>
+  </div>
+
+  <div class="hero-stats-strip" data-aos="fade-left" data-aos-delay="400">
+    <div class="stat">
+      <span class="stat-num" data-count="17">0</span>
+      <span class="stat-label">Years Old</span>
+    </div>
+    <div class="stat-line"></div>
+    <div class="stat">
+      <span class="stat-num" data-count="50">0</span><span class="stat-plus">+</span>
+      <span class="stat-label">Talks Given</span>
+    </div>
+    <div class="stat-line"></div>
+    <div class="stat">
+      <span class="stat-num" data-count="1000">0</span><span class="stat-plus">+</span>
+      <span class="stat-label">Lives Touched</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>BELIEVE IN YOURSELF &nbsp;✦&nbsp; START BEFORE YOU'RE READY &nbsp;✦&nbsp; YOUR AGE IS YOUR POWER &nbsp;✦&nbsp; GREATNESS IS A CHOICE &nbsp;✦&nbsp; IGNITE YOUR POTENTIAL &nbsp;✦&nbsp; BELIEVE IN YOURSELF &nbsp;✦&nbsp; START BEFORE YOU'RE READY &nbsp;✦&nbsp; YOUR AGE IS YOUR POWER &nbsp;✦&nbsp; GREATNESS IS A CHOICE &nbsp;✦&nbsp; IGNITE YOUR POTENTIAL &nbsp;✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-bg-text">About</div>
+
+  <div class="about-visual" data-aos="fade-right" data-aos-delay="100">
+    <div class="about-frame">
+      <div class="frame-corner tl"></div>
+      <div class="frame-corner tr"></div>
+      <div class="frame-corner bl"></div>
+      <div class="frame-corner br"></div>
+      <div class="about-frame-glow"></div>
+      <div class="about-cursive">MN</div>
+    </div>
+    <div class="about-side-text">Manqoba Ndimande · Speaker · Entrepreneur</div>
+  </div>
+
+  <div class="about-text" data-aos="fade-left" data-aos-delay="150">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">More Than Just<br /><span class="gold-text">A Speaker</span></h2>
+    <p class="body-text">At 17, I've already learned what most people spend decades figuring out — <strong>success is not given, it is built.</strong> I'm an entrepreneur, a motivational speaker, and living proof that age is never a barrier to greatness.</p>
+    <p class="body-text" style="margin-top:16px;">My mission is simple: walk into rooms full of young people and walk out having changed the way they see themselves. I speak at schools, youth events, and community gatherings — delivering raw, real, powerful messages that stick.</p>
+    <div class="about-tags">
+      <span class="tag-pill">🎤 Public Speaker</span>
+      <span class="tag-pill">💼 Entrepreneur</span>
+      <span class="tag-pill">🔥 Youth Motivator</span>
+      <span class="tag-pill">⚡ Leader</span>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers">
+  <div class="num-card">
+    <div><span class="num-value" data-count="17">0</span></div>
+    <span class="num-label">Years Old</span>
+  </div>
+  <div class="num-card">
+    <div><span class="num-value" data-count="50">0</span><span class="num-plus">+</span></div>
+    <span class="num-label">Talks Delivered</span>
+  </div>
+  <div class="num-card">
+    <div><span class="num-value" data-count="1000">0</span><span class="num-plus">+</span></div>
+    <span class="num-label">Lives Touched</span>
+  </div>
+  <div class="num-card">
+    <div><span class="num-value" data-count="100">0</span><span class="num-plus">%</span></div>
+    <span class="num-label">Commitment</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header" data-aos>
+    <p class="section-label">What I Offer</p>
+    <h2 class="section-title">How I Can <span class="gold-text">Help You</span></h2>
+    <p class="services-sub">Whether it's your school, event, or organisation — I bring energy, wisdom, and transformation.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-aos data-aos-delay="0">
+      <div class="service-number">01</div>
+      <div class="service-icon">🎤</div>
+      <h3 class="service-title">Motivational Speaking</h3>
+      <p class="service-desc">High-energy talks at schools, churches, youth camps, and corporate events. Messages that cut through noise and reach young hearts directly.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card" data-aos data-aos-delay="100">
+      <div class="service-number">02</div>
+      <div class="service-icon">🧠</div>
+      <h3 class="service-title">Mindset Workshops</h3>
+      <p class="service-desc">Interactive workshops on entrepreneurial thinking, goal setting, and breaking the limits young people place on themselves. Practical. Powerful. Life-changing.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card" data-aos data-aos-delay="200">
+      <div class="service-number">03</div>
+      <div class="service-icon">💡</div>
+      <h3 class="service-title">Youth Mentorship</h3>
+      <p class="service-desc">One-on-one and group mentorship for young people building businesses, finding purpose, and taking bold action toward their goals.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card" data-aos data-aos-delay="300">
+      <div class="service-number">04</div>
+      <div class="service-icon">🚀</div>
+      <h3 class="service-title">Entrepreneurship Talks</h3>
+      <p class="service-desc">From idea to execution — real entrepreneurship lessons from my own journey, helping young people start, build, and grow their dreams.</p>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header" data-aos>
+    <p class="section-label" style="justify-content:center;">Testimonials</p>
+    <h2 class="section-title">What People <span class="gold-text">Say</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="t-card" data-aos data-aos-delay="0">
+      <div class="t-quote-mark">"</div>
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">Manqoba spoke at our school and every single student was on the edge of their seat. He speaks with a fire you rarely see. The whole hall was changed after that day.</p>
+      <div class="t-author">
+        <div class="t-avatar">SK</div>
+        <div><span class="t-author-name">S. Khumalo</span><span class="t-author-role">School Principal</span></div>
+      </div>
+    </div>
+    <div class="t-card" data-aos data-aos-delay="100">
+      <div class="t-quote-mark">"</div>
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">I've heard many motivational speakers. Manqoba is different — he doesn't just talk, he makes you feel like you can conquer anything. Truly gifted at 17.</p>
+      <div class="t-author">
+        <div class="t-avatar">NM</div>
+        <div><span class="t-author-name">N. Mthembu</span><span class="t-author-role">Event Organiser</span></div>
+      </div>
+    </div>
+    <div class="t-card" data-aos data-aos-delay="200">
+      <div class="t-quote-mark">"</div>
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">After his workshop, I finally started the business I'd been dreaming about for 2 years. His energy and belief in us was exactly what I needed. Thank you, Manqoba.</p>
+      <div class="t-author">
+        <div class="t-avatar">TZ</div>
+        <div><span class="t-author-name">T. Zulu</span><span class="t-author-role">Young Entrepreneur</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div data-aos="fade-right">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Work<br /><span class="gold-text">Together</span></h2>
+      <p class="body-text">Ready to bring powerful energy to your event? Book Manqoba today. Whether it's a school, corporate event, or youth gathering — let's make it unforgettable.</p>
+      <div class="contact-details">
+        <a href="mailto:manqobandimande@gmail.com" class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div><span class="contact-label">Email</span><span class="contact-value">manqobandimande@gmail.com</span></div>
+        </a>
+        <a href="tel:0788026085" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><span class="contact-label">Phone / WhatsApp</span><span class="contact-value">078 802 6085</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div data-aos="fade-left" data-aos-delay="100">
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="event">Event Type</label>
+          <select id="event">
+            <option value="">Select event type...</option>
+            <option>School Talk</option>
+            <option>Youth Event</option>
+            <option>Corporate Event</option>
+            <option>Workshop</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your event..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Send Message 🔥</button>
+        <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-logo">MANQOBA <span>MOTIVATES</span></div>
+    <div class="footer-tagline">Igniting a generation.</div>
+    <div class="footer-social">
+      <a href="#" class="social-btn" title="Instagram">IG</a>
+      <a href="#" class="social-btn" title="Facebook">FB</a>
+      <a href="https://wa.me/27788026085" class="social-btn" title="WhatsApp">WA</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Manqoba Motivates. All rights reserved.</span>
+    <span>Built with 🔥 by Manqoba Ndimande</span>
+  </div>
+</footer>
+
+<script>
+emailjs.init({ publicKey: "w16ljGSzJDbWOZU0e" });
+
+// ── LOADER ──────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 2000);
+});
+
+// ── CURSOR ──────────────────────────────────────────
+(function() {
+  const c = document.getElementById('cursor');
+  const t = document.getElementById('cursorTrail');
+  if (!c || !t) return;
+  let mx=0, my=0, tx=0, ty=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    c.style.left=mx+'px'; c.style.top=my+'px';
+  });
+  (function anim() {
+    tx+=(mx-tx)*.1; ty+=(my-ty)*.1;
+    t.style.left=tx+'px'; t.style.top=ty+'px';
+    requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a,button,input,select,textarea,.service-card,.t-card,.contact-item').forEach(el => {
+    el.addEventListener('mouseenter',()=>{c.classList.add('big');t.classList.add('big');});
+    el.addEventListener('mouseleave',()=>{c.classList.remove('big');t.classList.remove('big');});
+  });
+})();
+
+// ── SCROLL PROGRESS ─────────────────────────────────
+(function() {
+  const bar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = pct + '%';
+  }, {passive:true});
+})();
+
+// ── NAVBAR ──────────────────────────────────────────
+(function() {
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), {passive:true});
+})();
+
+// ── HAMBURGER ───────────────────────────────────────
+(function() {
+  const btn = document.getElementById('hamburger');
+  const links = document.getElementById('navLinks');
+  if (!btn||!links) return;
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  links.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+    links.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow='';
+  }));
+})();
+
+// ── SCROLL ANIMATIONS ───────────────────────────────
+(function() {
+  const els = document.querySelectorAll('[data-aos]');
+  els.forEach(el => { el.style.transitionDelay = (el.getAttribute('data-aos-delay')||0)+'ms'; });
+  const obs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('aos-in'); obs.unobserve(e.target); }
+  }), {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el => obs.observe(el));
+})();
+
+// ── COUNTERS ────────────────────────────────────────
+(function() {
+  const obs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = parseInt(el.getAttribute('data-count'));
+    let n=0; const step = Math.ceil(target/(1800/16));
+    const t = setInterval(() => {
+      n+=step; if(n>=target){el.textContent=target.toLocaleString();clearInterval(t);}
+      else el.textContent=n.toLocaleString();
+    },16);
+    obs.unobserve(el);
+  }),{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(c=>obs.observe(c));
+})();
+
+// ── ACTIVE NAV ──────────────────────────────────────
+(function() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link[href^="#"]');
+  function setActive() {
+    const sy=window.scrollY+120; let cur='';
+    sections.forEach(s => { if(s.offsetTop<=sy) cur=s.id; });
+    links.forEach(l => { l.style.color=''; if(l.getAttribute('href').slice(1)===cur) l.style.color='var(--gold)'; });
+  }
+  window.addEventListener('scroll',setActive,{passive:true}); setActive();
+})();
+
+// ── CONTACT FORM ────────────────────────────────────
+(function() {
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-primary');
+    btn.textContent='Sending...'; btn.style.opacity='.6'; btn.disabled=true;
+    emailjs.send('service_r08w992','template_no0odq2',{
+      from_name: document.getElementById('name').value,
+      from_email: document.getElementById('email').value,
+      event_type: document.getElementById('event').value,
+      message: document.getElementById('message').value,
+    }).then(() => {
+      btn.textContent='✅ Sent!'; btn.style.opacity='1';
+      if(success) success.classList.add('show');
+      form.reset();
+      setTimeout(()=>{ btn.textContent='Send Message 🔥'; btn.disabled=false; if(success) success.classList.remove('show'); },3500);
+    }).catch(err => {
+      console.error(err); btn.textContent='❌ Failed — try again'; btn.style.opacity='1'; btn.disabled=false;
+    });
+  });
+})();
+
+// ── SMOOTH SCROLL ───────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return; e.preventDefault();
+    window.scrollTo({top: t.getBoundingClientRect().top+window.scrollY-(document.getElementById('navbar')?.offsetHeight||0), behavior:'smooth'});
+  });
+});
+
+// ── MARQUEE DUPLICATE ───────────────────────────────
+(function() {
+  const t = document.querySelector('.marquee-track');
+  if (t) t.innerHTML += t.innerHTML;
+})();
+
+// ── BACK TO TOP ─────────────────────────────────────
+(function() {
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll',()=>btn.classList.toggle('show',window.scrollY>400),{passive:true});
+  btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
